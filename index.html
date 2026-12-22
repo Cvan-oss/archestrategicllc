@@ -46,9 +46,10 @@ header.hero{position:relative;min-height:100svh;display:flex;align-items:flex-en
 @media(max-width:700px){
  .links .btn .lg{display:none}.links .btn .sm{display:inline}.links .btn{min-height:40px;padding:0 14px;font-size:14px}
  #gl{inset:auto;top:0;left:0;right:0;height:50svh}
- .fog{background:radial-gradient(140% 40% at 50% 50svh,rgba(6,7,10,1) 30%,rgba(6,7,10,0) 70%)}
+ .fog{background:linear-gradient(180deg,rgba(6,7,10,0) 0,rgba(6,7,10,0) 36svh,rgba(6,7,10,1) 50svh)}
  .flowlab{display:none}
- .hero .wrap{padding-top:50svh!important}
+ .hero .wrap{padding-top:40svh!important;padding-bottom:48px}
+ header.hero{min-height:auto}
 }
 @media(max-width:700px){.flowlab #lab_a,.flowlab #lab_c{display:none}}
 .greek{position:absolute;top:13%;left:50%;transform:translateX(-50%);font-family:var(--serif);font-size:clamp(14px,1.6vw,18px);letter-spacing:.6em;color:rgba(236,232,223,.42);white-space:nowrap}
@@ -375,15 +376,15 @@ if (window.THREE) {
   /* layout in world units, recomputed on resize */
   let L={};
   const layout=()=>{const vh=2*Math.tan(cam.fov*Math.PI/360)*20, vw=vh*cam.aspect;
-    if(mobile()) L={vw,vh,ring:.55,gate:new THREE.Vector3(vw*.08,-vh*.02,0),exit:new THREE.Vector3(vw*.75,vh*.22,0),field:{x0:-vw*.6,x1:vw*.45,y0:vh*.08,y1:vh*.46}};
+    if(mobile()) L={vw,vh,ring:2.3,gate:new THREE.Vector3(vw*.0,-vh*.14,0),exit:new THREE.Vector3(vw*.8,vh*.2,0),field:{x0:-vw*.62,x1:vw*.55,y0:vh*.02,y1:vh*.46}};
     else L={vw,vh,gate:new THREE.Vector3(vw*.2,vh*.24,0),exit:new THREE.Vector3(vw*.62,vh*.32,0),field:{x0:-vw*.58,x1:vw*.06,y0:vh*.04,y1:vh*.42},ring:1};};
   /* the field: one faint dot per importer cluster */
-  const NF=5200, field=mk(NF,.075,.55), fo=new Float32Array(NF*3);
+  const NF=5200, field=mk(NF,mobile()?.14:.075,mobile()?.8:.55), fo=new Float32Array(NF*3);
   /* the flow */
-  const N=mobile()?4200:7000, flow=mk(N,.1,1);
+  const N=mobile()?4200:7000, flow=mk(N,mobile()?.17:.1,1);
   const org=new Float32Array(N*3), ctl=new Float32Array(N*3), ph=new Float32Array(N), sp=new Float32Array(N), jit=new Float32Array(N*2);
   /* the gate: a ring of light */
-  const NG=1400, gate=mk(NG,.09,1), ga=new Float32Array(NG);
+  const NG=1400, gate=mk(NG,mobile()?.13:.09,1), ga=new Float32Array(NG);
   const seedField=()=>{const f=L.field,P=field.geometry.attributes.position.array,C=field.geometry.attributes.color.array;
     for(let i=0;i<NF;i++){const x=f.x0+Math.random()*(f.x1-f.x0), y=f.y0+Math.pow(Math.random(),.9)*(f.y1-f.y0);fo[i*3]=x;fo[i*3+1]=y;fo[i*3+2]=(Math.random()-.5)*6;
       P.set([x,y,fo[i*3+2]],i*3);const c=Math.random()<.06?blue:white;const k=.35+Math.random()*.5;C.set([c.r*k,c.g*k,c.b*k],i*3);}
@@ -412,7 +413,7 @@ if (window.THREE) {
       FP.array[j]=x;FP.array[j+1]=y;FP.array[j+2]=z;FC.array[j]=c.r*k;FC.array[j+1]=c.g*k;FC.array[j+2]=c.b*k; }
     FP.needsUpdate=FC.needsUpdate=true;
     for(let i=0;i<NG;i++){ const a=ga[i]+s*.5*(i%2?1:-1), r=(.62+Math.sin(s*2+i)*.03+(i%5)*.03)*L.ring; GP.array[i*3]=g.x+Math.cos(a)*r*.55; GP.array[i*3+1]=g.y+Math.sin(a)*r; GP.array[i*3+2]=Math.sin(a)*r*.6; }
-    GP.needsUpdate=true; gate.material.size=.09+Math.sin(s*2.2)*.015;
+    GP.needsUpdate=true; gate.material.size=(mobile()?.13:.09)+Math.sin(s*2.2)*.015;
     scene.rotation.y=mx*.12; scene.rotation.x=my*.06;
     renderer.render(scene,cam);
     const f=L.field; put(la,new THREE.Vector3(f.x0+(f.x1-f.x0)*.2,f.y1,0),0,-10); put(lb,new THREE.Vector3(g.x,g.y-1.2,0),-34,6); put(lc,new THREE.Vector3(ex.x-1.2,ex.y-.9,0),-40,8);
