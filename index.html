@@ -37,6 +37,12 @@ nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;width
 header.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fog{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,7,10,.55) 0%,rgba(6,7,10,0) 55%),radial-gradient(120% 60% at 50% 115%,rgba(6,7,10,1) 20%,rgba(6,7,10,0) 62%),radial-gradient(60% 50% at 50% 38%,rgba(159,208,255,.07),rgba(6,7,10,0) 70%)}
+.flowlab span{position:absolute;left:0;top:0;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(236,232,223,.5);white-space:nowrap;line-height:1.5;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.flowlab span b{font-weight:400;color:rgba(236,232,223,.8)}
+.flowlab #lab_b{color:#cfe8ff;letter-spacing:.42em;font-size:12px;text-shadow:0 0 18px rgba(159,208,255,.8)}
+.flowlab #lab_c{color:#9fd0ff}
+.flowlab.on span{opacity:1}
+@media(max-width:700px){.flowlab #lab_a,.flowlab #lab_c{display:none}}
 .greek{position:absolute;top:13%;left:50%;transform:translateX(-50%);font-family:var(--serif);font-size:clamp(14px,1.6vw,18px);letter-spacing:.6em;color:rgba(236,232,223,.42);white-space:nowrap}
 .hero .wrap{position:relative;width:100%;padding-bottom:72px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:48px;align-items:end}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:52vh}}
@@ -172,7 +178,7 @@ header.hero{padding-top:110px}
 <header class="hero" id="top">
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="fog"></div>
-<div class="greek" aria-hidden="true">Α Ρ Χ Η<small>archē: the origin, the first principle</small></div>
+<div class="flowlab" aria-hidden="true"><span id="lab_a">330,000 importers<br><b>$166B paid</b></span><span id="lab_b">ARCHE</span><span id="lab_c">Cash to<br>the estate</span></div>
 <div class="wrap">
 <div class="reveal">
 <h1>$166 billion in tariffs, ruled unlawful. <em>Part of it is sitting in your estate.</em></h1>
@@ -346,45 +352,63 @@ const calc = () => { let v=Math.exp(lo+(hi-lo)*r.value/100); const mag=Math.pow(
   document.getElementById('dv').textContent=money(v); document.getElementById('c1').textContent=money(v); document.getElementById('c2').textContent=money(v*.7753); };
 r.value = Math.round(100*(Math.log(1000000)-lo)/(hi-lo)); r.addEventListener('input',calc); calc();
 
-/* hero: an arch drawn in light */
+/* hero: scattered refunds converge through one gate and leave as a single stream of cash */
 const cv = document.getElementById('gl');
 if (window.THREE) {
   const renderer = new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-  const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0x06070a,.055);
-  const cam = new THREE.PerspectiveCamera(38,1,.1,200); cam.position.set(0,2.2,15);
-  const pts=[], cols=[], white=new THREE.Color('#ece8df'), blue=new THREE.Color('#9fd0ff');
-  const add=(x,y,z,c)=>{pts.push(x,y,z); cols.push(c.r,c.g,c.b);};
-  const R=3.2, W=1.05, D=1.4, H=4.2;
-  /* fluted pillars */
-  for (const sx of [-R,R]) for (let i=0;i<5200;i++){ const a=Math.random()*Math.PI*2, f=Math.floor(Math.random()*20)/20*Math.PI*2, rr=W*.5*(1-.06*Math.abs(Math.cos(f*10))); const y=Math.random()*H;
-    add(sx+Math.cos(f+a*.02)*rr, y-2.6, Math.sin(f+a*.02)*rr, Math.random()<.08?blue:white); }
-  /* archivolt: three concentric bands */
-  for (let k=0;k<3;k++) for (let i=0;i<4200;i++){ const t=Math.random()*Math.PI, rr=R+(k-1)*.42+(Math.random()-.5)*.08, z=(Math.random()-.5)*D;
-    add(Math.cos(t)*rr, Math.sin(t)*rr+H-2.6, z, k===1&&Math.random()<.35?blue:white); }
-  /* keystone */
-  for (let i=0;i<900;i++) add((Math.random()-.5)*.5, R+H-2.6+.2+Math.random()*.7, (Math.random()-.5)*D, blue);
-  /* ledger floor: receding lines, one per row of entries */
-  for (let row=0;row<46;row++) for (let i=0;i<180;i++){ const z=-row*1.1+4; add((Math.random()-.5)*34, -2.62, z+(Math.random()-.5)*.03, Math.random()<.04?blue:white); }
-  const n=pts.length/3, target=new Float32Array(pts), pos=new Float32Array(n*3), seed=new Float32Array(n);
-  for (let i=0;i<n;i++){ const u=Math.random()*Math.PI*2, v=Math.acos(2*Math.random()-1), s=14+Math.random()*16;
-    pos[i*3]=Math.sin(v)*Math.cos(u)*s; pos[i*3+1]=Math.cos(v)*s*.6; pos[i*3+2]=Math.sin(v)*Math.sin(u)*s-6; seed[i]=Math.random(); }
-  const start=pos.slice();
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(still?target.slice():pos,3)); g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(cols),3));
-  const sprite=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
-  const mat=new THREE.PointsMaterial({size:.11,map:sprite,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:1});
-  const cloud=new THREE.Points(g,mat); cloud.position.y=.2; scene.add(cloud);
-  let mx=0,my=0; addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
-  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<700?50:33;cam.updateProjectionMatrix();cloud.position.x=0;};
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(40,1,.1,200); cam.position.set(0,0,20);
+  const white=new THREE.Color('#ece8df'), blue=new THREE.Color('#9fd0ff'), ice=new THREE.Color('#e6f4ff');
+  const sprite=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.5)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+  const mk=(n,size,op)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3),3));
+    const m=new THREE.PointsMaterial({size,map:sprite,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:op});const o=new THREE.Points(g,m);scene.add(o);return o;};
+  const mobile=()=>cv.clientWidth<700;
+  /* layout in world units, recomputed on resize */
+  let L={};
+  const layout=()=>{const vh=2*Math.tan(cam.fov*Math.PI/360)*20, vw=vh*cam.aspect;
+    if(mobile()) L={vw,vh,gate:new THREE.Vector3(vw*.06,vh*.24,0),exit:new THREE.Vector3(vw*.75,vh*.36,0),field:{x0:-vw*.62,x1:vw*.25,y0:vh*.1,y1:vh*.44}};
+    else L={vw,vh,gate:new THREE.Vector3(vw*.2,vh*.24,0),exit:new THREE.Vector3(vw*.62,vh*.32,0),field:{x0:-vw*.58,x1:vw*.06,y0:vh*.04,y1:vh*.42}};};
+  /* the field: one faint dot per importer cluster */
+  const NF=5200, field=mk(NF,.075,.55), fo=new Float32Array(NF*3);
+  /* the flow */
+  const N=mobile()?4200:7000, flow=mk(N,.1,1);
+  const org=new Float32Array(N*3), ctl=new Float32Array(N*3), ph=new Float32Array(N), sp=new Float32Array(N), jit=new Float32Array(N*2);
+  /* the gate: a ring of light */
+  const NG=1400, gate=mk(NG,.09,1), ga=new Float32Array(NG);
+  const seedField=()=>{const f=L.field,P=field.geometry.attributes.position.array,C=field.geometry.attributes.color.array;
+    for(let i=0;i<NF;i++){const x=f.x0+Math.random()*(f.x1-f.x0), y=f.y0+Math.pow(Math.random(),.9)*(f.y1-f.y0);fo[i*3]=x;fo[i*3+1]=y;fo[i*3+2]=(Math.random()-.5)*6;
+      P.set([x,y,fo[i*3+2]],i*3);const c=Math.random()<.06?blue:white;const k=.35+Math.random()*.5;C.set([c.r*k,c.g*k,c.b*k],i*3);}
+    field.geometry.attributes.position.needsUpdate=field.geometry.attributes.color.needsUpdate=true;};
+  const spawn=i=>{const j=(Math.random()*NF|0)*3;org[i*3]=fo[j];org[i*3+1]=fo[j+1];org[i*3+2]=fo[j+2];
+    const g=L.gate;ctl[i*3]=(fo[j]+g.x)/2+(Math.random()-.5)*2;ctl[i*3+1]=Math.max(fo[j+1],g.y)+1+Math.random()*3;ctl[i*3+2]=fo[j+2]*.4;
+    sp[i]=.07+Math.random()*.09;jit[i*2]=(Math.random()-.5);jit[i*2+1]=(Math.random()-.5);};
+  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();layout();seedField();
+    for(let i=0;i<N;i++){spawn(i);ph[i]=Math.random()*1.6;}
+    const GP=gate.geometry.attributes.position.array,GC=gate.geometry.attributes.color.array;for(let i=0;i<NG;i++){ga[i]=Math.random()*Math.PI*2;const c=Math.random()<.7?blue:ice;GC.set([c.r,c.g,c.b],i*3);}gate.geometry.attributes.color.needsUpdate=true;};
   const ro=new ResizeObserver(size); ro.observe(cv); size();
+  let mx=0,my=0; addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
   let vis=true; new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(cv);
-  const t0=performance.now(); const P=g.attributes.position;
-  const frame=t=>{ requestAnimationFrame(frame); if(!vis||document.hidden) return; const s=(t-t0)/1000;
-    if(!still){ const p=Math.min(1,s/3.6); for(let i=0;i<n;i++){ const k=Math.min(1,Math.max(0,(p*1.4-seed[i]*.4))); const e=1-Math.pow(1-k,3), j=i*3;
-        const w=Math.sin(s*.8+seed[i]*20)*.012;
-        P.array[j]=start[j]+(target[j]-start[j])*e+w; P.array[j+1]=start[j+1]+(target[j+1]-start[j+1])*e; P.array[j+2]=start[j+2]+(target[j+2]-start[j+2])*e+w; }
-      P.needsUpdate=true; cloud.rotation.y=Math.sin(s*.12)*.22+mx*.35; cam.position.y=2.2-my*1.2; }
-    cam.lookAt(0,2.3,0); renderer.render(scene,cam); };
+  const labs=document.querySelector('.flowlab'), la=document.getElementById('lab_a'), lb=document.getElementById('lab_b'), lc=document.getElementById('lab_c');
+  const put=(el,v,dx,dy)=>{const p=v.clone().project(cam);const X=Math.min(cv.clientWidth-el.offsetWidth-14,Math.max(14,(p.x*.5+.5)*cv.clientWidth+dx)),Y=Math.max(76,(-p.y*.5+.5)*cv.clientHeight+dy);el.style.transform=`translate(${X}px,${Y}px)`;};
+  setTimeout(()=>labs.classList.add('on'),900);
+  const FP=flow.geometry.attributes.position, FC=flow.geometry.attributes.color, GP=gate.geometry.attributes.position;
+  const t0=performance.now(); let last=t0;
+  const frame=t=>{ requestAnimationFrame(frame); if(!vis||document.hidden){last=t;return;}
+    const s=(t-t0)/1000, dt=still?0:Math.min(.05,(t-last)/1000); last=t; const g=L.gate,ex=L.exit;
+    for(let i=0;i<N;i++){ ph[i]+=dt*sp[i]*(ph[i]>1?2.6:1); if(ph[i]>1.85) {spawn(i);ph[i]=0;}
+      const j=i*3, q=ph[i]; let x,y,z,c,k;
+      if(q<=1){ const e=q*q*(3-2*q), u=1-e; x=u*u*org[j]+2*u*e*ctl[j]+e*e*g.x; y=u*u*org[j+1]+2*u*e*ctl[j+1]+e*e*g.y; z=u*u*org[j+2]+2*u*e*ctl[j+2];
+        c=e>.75?blue:white; k=.35+.65*e; }
+      else { const e=(q-1)/.85, sq=1-e*.85; x=g.x+(ex.x-g.x)*e*1.25+jit[i*2]*.12*sq; y=g.y+(ex.y-g.y)*e*1.25+jit[i*2+1]*.12*sq; z=0; c=Math.random()<.2?ice:blue; k=1.15*(1-e*.4); }
+      FP.array[j]=x;FP.array[j+1]=y;FP.array[j+2]=z;FC.array[j]=c.r*k;FC.array[j+1]=c.g*k;FC.array[j+2]=c.b*k; }
+    FP.needsUpdate=FC.needsUpdate=true;
+    for(let i=0;i<NG;i++){ const a=ga[i]+s*.5*(i%2?1:-1), r=.62+Math.sin(s*2+i)*.03+(i%5)*.03; GP.array[i*3]=g.x+Math.cos(a)*r*.55; GP.array[i*3+1]=g.y+Math.sin(a)*r; GP.array[i*3+2]=Math.sin(a)*r*.6; }
+    GP.needsUpdate=true; gate.material.size=.09+Math.sin(s*2.2)*.015;
+    scene.rotation.y=mx*.12; scene.rotation.x=my*.06;
+    renderer.render(scene,cam);
+    const f=L.field; put(la,new THREE.Vector3(f.x0+(f.x1-f.x0)*.2,f.y1,0),0,-10); put(lb,new THREE.Vector3(g.x,g.y-1.2,0),-34,6); put(lc,new THREE.Vector3(ex.x-1.2,ex.y-.9,0),-40,8);
+  };
   requestAnimationFrame(frame);
 }
 }
