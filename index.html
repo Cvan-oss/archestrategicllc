@@ -333,12 +333,10 @@ if(fm){fm.addEventListener('submit',async e=>{e.preventDefault();
   let ok=true;[nm,em].forEach(x=>{const bad=!x.value.trim()||(x.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value));x.classList.toggle('bad',bad);if(bad)ok=false;});
   if(!ok){note.textContent='Please add your name and a valid email.';return;}
   const d=Object.fromEntries(new FormData(fm)); if(d._honey) return;
-  btn.disabled=true;btn.textContent='Sending…';
-  try{const r=await fetch('https://formsubmit.co/ajax/mike@archestrategicllc.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'Valuation request: '+(d.case||d.name),_template:'table',_replyto:d.email})});
-    const j=await r.json().catch(()=>({}));
-    if(r.ok&&String(j.success)==='true'){fm.reset();btn.textContent='Request received';note.textContent='Thank you. We will reply within one business day.';}
-    else throw 0;}
-  catch(_){btn.disabled=false;btn.textContent='Request a confidential valuation';note.textContent='Sending failed. Please write to mike@archestrategicllc.com.';}
+  const lines=['Name: '+d.name,'Email: '+d.email,'Role: '+d.role,'Case or company: '+(d.case||'-'),'Estimated IEEPA duties paid: '+(d.duties||'-'),'Phone: '+(d.phone||'-'),'',d.message||''];
+  const url='mailto:mike@archestrategicllc.com?subject='+encodeURIComponent('Valuation request: '+(d.case||d.name))+'&body='+encodeURIComponent(lines.join('\n'));
+  window.location.href=url;
+  btn.textContent='Request ready';note.textContent='Your email app opened with the request filled in. Press send, or write to mike@archestrategicllc.com.';
 });}
 
 /* calculator: log scale 25K to 40M */
