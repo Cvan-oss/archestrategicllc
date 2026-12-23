@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ARCHE Strategic</title>
-<meta name="claude:search" content="One-page website for ARCHE Strategic, a firm that finds, prices and sells IEEPA tariff refund claims held by bankruptcy estates and importers. Pearl white page with a photoreal polished chrome and glass arch sculpture with a gold coin at the top that drifts with the pointer and catches a passing light, official figures that count up, three chrome and glass sculptures that crossfade as the method steps scroll (scattered glass cards, filed cards beside a gold bar, a coin rolling out of the arch), court documents that settle on a table and a claim value calculator. Similar to a private equity or pre-IPO liquidity studio site.">
-<meta name="description" content="IEEPA tariff refunds are estate assets. ARCHE Strategic finds the claim in the file, prices it and closes a court-approved sale.">
+<meta name="claude:search" content="One-page website for ARCHE Strategic, a firm that finds, prices and sells IEEPA tariff refund claims held by bankruptcy estates and importers. Pearl white page with a photoreal polished chrome and glass arch sculpture with a gold coin at the top that drifts with the pointer and catches a passing light, official figures that count up, three chrome and glass sculptures that crossfade as the method steps scroll (scattered glass cards, filed cards beside a gold bar, a coin rolling out of the arch), a two page sample valuation shown side by side with its figures blurred, court documents that settle on a table and a claim value calculator. Similar to a private equity or pre-IPO liquidity studio site.">
+<meta name="description" content="IEEPA tariff refunds are estate and trust assets. ARCHE Strategic finds the claim in the file, prices it in a written valuation and sells it for cash. Nothing upfront.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://archestrategicllc.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ARCHE Strategic">
 <meta property="og:title" content="ARCHE Strategic | IEEPA tariff refund claims, turned into cash">
-<meta property="og:description" content="IEEPA tariff refunds are estate assets. We find the claim, price it and close a court-approved sale.">
+<meta property="og:description" content="IEEPA tariff refunds are estate and trust assets. We find the claim, price it in writing and sell it for cash. Nothing upfront.">
 <meta property="og:url" content="https://archestrategicllc.com/">
 <meta property="og:image" content="https://archestrategicllc.com/img/arch_og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -376,6 +376,53 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
  .why-cta .btn{width:100%}
  .send .btn{width:100%}
 }
+
+/* v4: sample valuation */
+#sample{background:linear-gradient(180deg,var(--pearl) 0%,#f3f4f5 50%,var(--pearl) 100%)}
+.sheet{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3.4vw,48px);padding:clamp(22px,4.4vw,60px) clamp(16px,6vw,96px) clamp(16px,3vw,40px);border-radius:32px;background:radial-gradient(80% 70% at 50% 40%,#ffffff 0%,#eeeff0 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 -40px 80px -60px rgba(26,28,32,.25)}
+.spg{margin:0;position:relative}
+.spg .pp{position:relative;border-radius:6px;overflow:hidden;background:#fafafa;transform:rotate(var(--r,0deg));box-shadow:0 1px 1px rgba(26,28,32,.06),0 22px 40px -20px rgba(26,28,32,.42);transition:transform 1.1s var(--ease) var(--d,0s),box-shadow 1.1s var(--ease),opacity .8s var(--ease) var(--d,0s)}
+.spg img{width:100%;height:auto}
+.js .spg .pp{opacity:0;transform:translateY(46px) rotate(calc(var(--r,0deg)*4))}
+.js .sheet.in .spg .pp{opacity:1;transform:rotate(var(--r,0deg))}
+.js .sheet.in .spg .pp:hover{transform:translateY(-4px) rotate(0deg);box-shadow:0 2px 2px rgba(26,28,32,.06),0 30px 50px -22px rgba(26,28,32,.45)}
+.smp{position:absolute;top:10.2%;right:5.5%;display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 9px;border-radius:99px;background:rgba(255,255,255,.8);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);box-shadow:inset 0 0 0 1px var(--line2),0 8px 20px -10px rgba(26,28,32,.45);font:500 12px/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.smp::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.spg figcaption{display:flex;align-items:baseline;gap:10px;margin-top:18px;font-size:14.5px;color:var(--mute)}
+.spg figcaption b{font:500 14.5px var(--head);color:var(--ink)}
+.inside{list-style:none;margin:clamp(30px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.inside li{padding-top:20px;border-top:1px solid var(--line2)}
+.inside b{display:block;font:500 17px/1.3 var(--head);letter-spacing:-.01em;color:var(--ink)}
+.inside span{display:block;color:var(--mute);font-size:15px;margin-top:6px}
+@media(max-width:980px){.inside{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .sheet{border-radius:22px;gap:12px;padding:18px 14px 12px}
+ .smp{top:9.6%;right:4%;padding:3px 8px 3px 6px;gap:5px;font-size:9.5px;letter-spacing:.1em}
+ .smp::before{width:5px;height:5px}
+ .spg figcaption{flex-direction:column;gap:0;margin-top:12px;font-size:13px}
+ .spg figcaption b{font-size:13.5px}
+ .inside{grid-template-columns:minmax(0,1fr);gap:18px}
+ .inside li{padding-top:16px}
+}
+@media(prefers-reduced-motion:reduce){.js .spg .pp{opacity:1!important;transform:rotate(var(--r,0deg))!important}}
+
+/* v4: liquidating trustees first */
+.who1{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px 56px;align-items:end;padding:clamp(24px,3.2vw,40px);margin-bottom:clamp(20px,2.4vw,32px);border-radius:26px;background:linear-gradient(160deg,#25282e 0%,#1a1c20 60%,#121317 100%);box-shadow:0 40px 70px -40px rgba(26,28,32,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+.who1 .k1{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a9adb6}
+.who1 .k1::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.who1 h3{color:#fff;font-size:clamp(23px,2.3vw,31px);line-height:1.12;letter-spacing:-.022em;margin-top:12px;text-wrap:balance}
+.who1 p{color:#c5c8cf;font-size:15.5px;max-width:560px}
+@media(max-width:820px){.who1{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.who1{border-radius:22px;padding:22px 20px}.contact ul li{align-items:flex-start}.contact ul .tick{margin-top:4px}}
+
+/* v4: fixes after review */
+.cmp{overflow:visible}
+.spg+.spg .smp{top:auto;bottom:17%}
+@media(max-width:600px){
+ .assure{flex-wrap:wrap;justify-content:flex-start;gap:8px 18px}
+ .smp{font-size:8.5px;padding:3px 7px 3px 5px;gap:4px}
+ .spg+.spg .smp{bottom:14.5%}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -399,9 +446,9 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 <div>
 <span class="pill hi"><b>Dec 18, 2026</b>Court sets the refund calendar</span>
 <h1 class="hi d1">Tariff refunds, <span class="soft">turned into cash.</span></h1>
-<p class="sub hi d2">IEEPA tariffs were ruled unlawful and Customs is refunding them with interest. In a bankruptcy, that refund belongs to the estate. We find it in the file, price it and close a court-approved sale.</p>
+<p class="sub hi d2">IEEPA tariffs were ruled unlawful and Customs is refunding them with interest. In a bankruptcy, that refund belongs to the estate, or to its liquidating trust after the plan. We find it in the file, price it in writing and sell it for cash.</p>
 <div class="cta hi d3"><a class="btn" href="#contact"><span class="lg">Request a confidential valuation</span><span class="sm">Request a valuation</span> <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></a><a class="btn ghost" href="#method">How it works</a></div>
-<ul class="assure hi d4"><li><span class="tick"></span>Court-approved<span class="lg">&nbsp;sales</span></li><li><span class="tick"></span>No cost<span class="lg">&nbsp;to the estate</span></li><li><span class="tick"></span>Confidential</li></ul>
+<ul class="assure hi d4"><li><span class="tick"></span>Nothing upfront</li><li><span class="tick"></span><span class="lg">Fee only at closing, paid from the sale</span><span class="sm">Fee only at closing</span></li><li><span class="tick"></span>Confidential</li></ul>
 </div>
 <div class="stagewrap" id="stage" aria-hidden="true"><div class="par" id="par"><picture><source media="(max-width:980px)" srcset="img/arch_m.webp" type="image/webp"><source srcset="img/arch.webp" type="image/webp"><img src="img/arch.jpg" alt="" width="1600" height="1600" fetchpriority="high"></picture><i class="sheen"></i><i class="glint"></i></div></div>
 </div>
@@ -447,7 +494,7 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 <div class="wrap">
 <div class="head rv">
 <h2>Scattered entries in. <span class="soft">One price out.</span></h2>
-<p class="lede">Three steps, one counterpart for the trustee. Nothing is filed or sold without the court.</p>
+<p class="lede">Three steps, one counterpart for the trustee, all in writing. Each sale follows the trust agreement or the plan, or a court order where the law requires one.</p>
 </div>
 <div class="method">
 <div class="vis" aria-hidden="true">
@@ -455,15 +502,35 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 <picture class="p0"><source srcset="img/step1.webp" type="image/webp"><img src="img/step1.jpg" alt="" width="1000" height="1000" loading="lazy"></picture>
 <picture class="p1"><source srcset="img/step2.webp" type="image/webp"><img src="img/step2.jpg" alt="" width="1000" height="1000" loading="lazy"></picture>
 <picture class="p2"><source srcset="img/step3.webp" type="image/webp"><img src="img/step3.jpg" alt="" width="1000" height="1000" loading="lazy"></picture>
-<div class="chips"><span class="c0">Entries found in the docket</span><span class="c1">Claim 100% <i></i> Cash price 77.53%</span><span class="c2"><span class="tick"></span>Court order, sale closed</span></div>
+<div class="chips"><span class="c0">Entries found in the docket</span><span class="c1">Claim 100% <i></i> Cash price 77.53%</span><span class="c2"><span class="tick"></span>Sale signed, estate paid</span></div>
 </div>
 </div>
 <div class="steps">
 <div class="step on" data-i="0"><figure class="mpic" aria-hidden="true"><picture><source srcset="img/step1.webp" type="image/webp"><img src="img/step1.jpg" alt="" width="1000" height="1000" loading="lazy"></picture><figcaption>Entries found in the docket</figcaption></figure><span class="n">Step 1</span><h3>Locate</h3><p>We read the schedules, entry data and duty payments to confirm the claim exists and measure it.</p><span class="tag"><span class="tick"></span>From the court docket</span></div>
-<div class="step" data-i="1"><figure class="mpic" aria-hidden="true"><picture><source srcset="img/step2.webp" type="image/webp"><img src="img/step2.jpg" alt="" width="1000" height="1000" loading="lazy"></picture><figcaption>Claim 100% <i></i> Cash price 77.53%</figcaption></figure><span class="n">Step 2</span><h3>Price</h3><p>A written estimate of recoverable duties and interest, and what a buyer pays for a claim like it.</p><span class="tag"><span class="tick"></span>At no cost to the estate</span></div>
-<div class="step" data-i="2"><figure class="mpic" aria-hidden="true"><picture><source srcset="img/step3.webp" type="image/webp"><img src="img/step3.jpg" alt="" width="1000" height="1000" loading="lazy"></picture><figcaption><span class="tick"></span>Court order, sale closed</figcaption></figure><span class="n">Step 3</span><h3>Sell</h3><p>A cash offer from a claim buyer, or a recovery through a licensed customs broker. The court approves. The estate is paid.</p><span class="tag"><span class="tick"></span>Court-approved</span></div>
+<div class="step" data-i="1"><figure class="mpic" aria-hidden="true"><picture><source srcset="img/step2.webp" type="image/webp"><img src="img/step2.jpg" alt="" width="1000" height="1000" loading="lazy"></picture><figcaption>Claim 100% <i></i> Cash price 77.53%</figcaption></figure><span class="n">Step 2</span><h3>Price</h3><p>A written estimate of recoverable duties and interest, and what a buyer would offer for a claim like it.</p><span class="tag"><span class="tick"></span>Two pages. The first valuation costs nothing</span></div>
+<div class="step" data-i="2"><figure class="mpic" aria-hidden="true"><picture><source srcset="img/step3.webp" type="image/webp"><img src="img/step3.jpg" alt="" width="1000" height="1000" loading="lazy"></picture><figcaption><span class="tick"></span>Sale signed, estate paid</figcaption></figure><span class="n">Step 3</span><h3>Sell</h3><p>Written bids from claim buyers, or a recovery through a licensed customs broker. The trustee signs, or the court orders the sale where the law requires it. The estate is paid at closing.</p><span class="tag"><span class="tick"></span>Trust agreement or court order</span></div>
 </div>
 </div>
+</div>
+</section>
+
+<section id="sample">
+<div class="wrap">
+<div class="head rv">
+<h2>What the trustee receives. <span class="soft">Two pages, in writing.</span></h2>
+<p class="lede">Page 1 gives the answer: the cash range and the two ways to collect. Page 2 gives the evidence, line by line, with every source.</p>
+</div>
+<div class="sheet rv">
+<figure class="spg" style="--r:-1deg"><div class="pp"><picture><source srcset="img/sample_p1.webp" type="image/webp"><img src="img/sample_p1.jpg" alt="Sample valuation, page 1: indicative cash range, sell now or wait for Customs, next steps. Figures blurred." width="935" height="1210" loading="lazy"></picture><span class="smp">Sample</span></div><figcaption><b>Page 1</b>The answer</figcaption></figure>
+<figure class="spg" style="--r:.8deg;--d:.25s"><div class="pp"><picture><source srcset="img/sample_p2.webp" type="image/webp"><img src="img/sample_p2.jpg" alt="Sample valuation, page 2: the claim and possible setoff, public sales of refund claims, sources. Figures blurred." width="935" height="1210" loading="lazy"></picture><span class="smp">Sample</span></div><figcaption><b>Page 2</b>The evidence</figcaption></figure>
+</div>
+<ul class="inside">
+<li class="rv"><b>A cash range</b><span>The cash a buyer would offer for the claim today, set from public precedent sales.</span></li>
+<li class="rv d1"><b>Sell now or wait</b><span>Both paths side by side: when cash arrives, how much, the main risk.</span></li>
+<li class="rv d2"><b>The claim and any setoff</b><span>The refund line, possible Customs debts and the net claim.</span></li>
+<li class="rv d3"><b>Every source</b><span>Each figure tied to a court document and a page.</span></li>
+</ul>
+<div class="why-cta rv"><a class="btn" href="#contact">Request your valuation <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></a><span>Illustrative sample, not a real case. Figures blurred.</span></div>
 </div>
 </section>
 
@@ -494,19 +561,19 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 <section id="trust">
 <div class="wrap">
 <div class="head rv">
-<h2>Built to pass <span class="soft">a court's review.</span></h2>
+<h2>Built to pass<br><span class="soft">a fiduciary's review.</span></h2>
 <p class="lede">The safeguards a trustee, a lender or a judge will ask about, in place from the first message.</p>
 </div>
 <div class="pillars">
-<div class="pillar rv"><div class="medal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 3 7.5h18L12 3ZM5 10v7M9.7 10v7M14.3 10v7M19 10v7M3 20h18" stroke="#1a1c20" stroke-width="1.5"/></svg></div><h3>Court-approved sale</h3><p>Every sale of an estate asset goes to the bankruptcy court for an order.</p><small>11 U.S.C. &sect; 363</small></div>
+<div class="pillar rv"><div class="medal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 3 7.5h18L12 3ZM5 10v7M9.7 10v7M14.3 10v7M19 10v7M3 20h18" stroke="#1a1c20" stroke-width="1.5"/></svg></div><h3>Sold on the right authority</h3><p>A liquidating trustee signs under the trust agreement or plan when it grants sale power. Otherwise, the court enters a sale order.</p><small>Trust agreement, plan or 11 U.S.C. &sect; 363</small></div>
 <div class="pillar rv d1"><div class="medal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z" stroke="#1a1c20" stroke-width="1.5"/><path d="M14 3v4h4M9 12h6M9 16h4" stroke="#1a1c20" stroke-width="1.5"/></svg></div><h3>Licensed brokers file</h3><p>Refund filings are made by the importer of record or a licensed customs broker.</p><small>19 CFR Part 111</small></div>
-<div class="pillar rv d2"><div class="medal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" stroke="#1a1c20" stroke-width="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="#1a1c20" stroke-width="1.5"/></svg></div><h3>Confidential</h3><p>Case files and figures stay between ARCHE, the estate and its counsel.</p><small>From the first message</small></div>
-<div class="pillar rv d3"><div class="medal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#1a1c20" stroke-width="1.5"/><path d="M8 12.2l2.6 2.6L16 9.4" stroke="#1a1c20" stroke-width="1.5"/></svg></div><h3>No cost to the estate</h3><p>The buyer pays. The estate receives the price set in the court order.</p><small>No upfront fee</small></div>
+<div class="pillar rv d2"><div class="medal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" stroke="#1a1c20" stroke-width="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="#1a1c20" stroke-width="1.5"/></svg></div><h3>Confidential, in writing</h3><p>Case files and figures stay between ARCHE, the estate and its counsel. Every step is in writing.</p><small>From the first message</small></div>
+<div class="pillar rv d3"><div class="medal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#1a1c20" stroke-width="1.5"/><path d="M8 12.2l2.6 2.6L16 9.4" stroke="#1a1c20" stroke-width="1.5"/></svg></div><h3>Nothing upfront</h3><p>Fee only at closing, paid from the sale. The first valuation costs the estate nothing.</p><small>No upfront fee</small></div>
 </div>
 
 <div class="cmp rv">
 <h3 class="cmph">Three ways to collect a refund claim</h3>
-<div class="opts"><article class="opt us"><span class="badge">Fastest cash</span><h4>Sale through ARCHE</h4><p class="os">Cash now, price fixed by the court</p><ul class="yes"><li><span class="k">Cash to the estate</span><span class="v">At closing of the sale</span></li><li><span class="k">Price</span><span class="v">Fixed in the sale order</span></li><li><span class="k">Cost to the estate</span><span class="v">Nothing upfront</span></li><li><span class="k">Timing risk</span><span class="v">Moves to the buyer</span></li><li><span class="k">Court</span><span class="v">One sale order</span></li></ul></article><article class="opt "><h4>Contingency recovery</h4><p class="os">A firm files and takes a share</p><ul class="mid"><li><span class="k">Cash to the estate</span><span class="v">After Customs pays</span></li><li><span class="k">Price</span><span class="v">What is recovered, less the fee</span></li><li><span class="k">Cost to the estate</span><span class="v">A share of the recovery</span></li><li><span class="k">Timing risk</span><span class="v">Stays with the estate</span></li><li><span class="k">Court</span><span class="v">A retention order</span></li></ul></article><article class="opt "><h4>Wait for Customs</h4><p class="os">The estate follows the refund itself</p><ul class="mid"><li><span class="k">Cash to the estate</span><span class="v">After Customs pays</span></li><li><span class="k">Price</span><span class="v">The refund, if and when paid</span></li><li><span class="k">Cost to the estate</span><span class="v">Staff time and follow-up</span></li><li><span class="k">Timing risk</span><span class="v">Stays with the estate</span></li><li><span class="k">Court</span><span class="v">Case stays open longer</span></li></ul></article></div>
+<div class="opts"><article class="opt us"><span class="badge">Fastest cash</span><h4>Sale through ARCHE</h4><p class="os">Cash now, price fixed in the sale agreement</p><ul class="yes"><li><span class="k">Cash to the estate</span><span class="v">At closing of the sale</span></li><li><span class="k">Price</span><span class="v">Fixed in the sale agreement</span></li><li><span class="k">Cost to the estate</span><span class="v">Nothing upfront. Fee only at closing, paid from the sale</span></li><li><span class="k">Timing risk</span><span class="v">Moves to the buyer</span></li><li><span class="k">Closing the case</span><span class="v">No wait for Customs</span></li></ul></article><article class="opt "><h4>Contingency recovery</h4><p class="os">A firm files and takes a share</p><ul class="mid"><li><span class="k">Cash to the estate</span><span class="v">After Customs pays</span></li><li><span class="k">Price</span><span class="v">What is recovered, less the fee</span></li><li><span class="k">Cost to the estate</span><span class="v">A share of the recovery</span></li><li><span class="k">Timing risk</span><span class="v">Stays with the estate</span></li><li><span class="k">Closing the case</span><span class="v">Open until Customs pays</span></li></ul></article><article class="opt "><h4>Wait for Customs</h4><p class="os">The estate follows the refund itself</p><ul class="mid"><li><span class="k">Cash to the estate</span><span class="v">After Customs pays</span></li><li><span class="k">Price</span><span class="v">The refund, if and when paid</span></li><li><span class="k">Cost to the estate</span><span class="v">Staff time and follow-up</span></li><li><span class="k">Timing risk</span><span class="v">Stays with the estate</span></li><li><span class="k">Closing the case</span><span class="v">Open until Customs pays</span></li></ul></article></div>
 </div>
 </div>
 </section>
@@ -514,16 +581,16 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 <section id="why">
 <div class="wrap">
 <div class="head rv">
-<h2>Why trustees call ARCHE <span class="soft">instead of going alone.</span></h2>
+<h2>Why trustees work with ARCHE <span class="soft">instead of going alone.</span></h2>
 <p class="lede">The same refund claim. A different path to the money.</p>
 </div>
 <div class="vs rv">
 <div class="col us"><div class="ch"><svg aria-hidden="true"><use href="#logo"/></svg>With ARCHE</div><ul>
 <li><b>We find the claim</b><span>Read from the schedules and the entry data, then measured.</span></li>
 <li><b>Several buyers bid</b><span>The claim goes to more than one buyer, so the price is tested.</span></li>
-<li><b>Cash at closing</b><span>The price is fixed in the sale order. Timing risk moves to the buyer.</span></li>
-<li><b>Nothing upfront</b><span>The buyer pays. The estate receives the court-approved price.</span></li>
-<li><b>One counterpart</b><span>From the first estimate to the court order, working with your counsel.</span></li>
+<li><b>Cash at closing</b><span>The price is fixed in the sale agreement. Timing risk moves to the buyer.</span></li>
+<li><b>Nothing upfront</b><span>Fee only at closing, paid from the sale. The first valuation costs the estate nothing.</span></li>
+<li><b>One counterpart, in writing</b><span>From the first valuation to closing, working with your counsel.</span></li>
 </ul></div>
 <div class="col them"><div class="ch">Going alone</div><ul>
 <li><b>The claim can be missed</b><span>A refund line is easy to overlook in a long schedule.</span></li>
@@ -533,7 +600,7 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 <li><b>Many parties to manage</b><span>Brokers, buyers and filings coordinated by the estate.</span></li>
 </ul></div>
 </div>
-<div class="why-cta rv"><a class="btn" href="#contact">See what your claim is worth <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></a><span>Reply within one business day. Confidential.</span></div>
+<div class="why-cta rv"><a class="btn" href="#contact">See what your claim is worth <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></a><span>Reply in writing within one business day. Confidential.</span></div>
 </div>
 </section>
 
@@ -562,8 +629,9 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 <section id="contact">
 <div class="wrap">
 <h2 class="rv" style="font-size:clamp(28px,3vw,40px);margin-bottom:clamp(24px,3vw,40px)">Who we work with</h2>
+<div class="who1 rv"><div><span class="k1">Post-confirmation</span><h3>Liquidating trustees and plan administrators</h3></div><p>A refund that passed to the trust under the plan. When the trust agreement gives the trustee sale power, it sells with no motion. We price the claim, run written bids and prepare the papers for your signature.</p></div>
 <div class="who">
-<div class="rv"><h3>Chapter 7 trustees</h3><p>An asset most estates never listed, turned into a distribution.</p></div>
+<div class="rv"><h3>Chapter 7 trustees</h3><p>An asset the estate may never have listed, sold under a &sect; 363 order and turned into a distribution.</p></div>
 <div class="rv d1"><h3>Debtor's counsel</h3><p>Chapter 11 and Subchapter V cases that need cash now.</p></div>
 <div class="rv d2"><h3>Secured lenders</h3><p>Collateral that includes the refund, valued and monetized.</p></div>
 <div class="rv d3"><h3>Importers</h3><p>Companies that paid IEEPA duties and want the cash sooner.</p></div>
@@ -571,11 +639,12 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 <div class="contact">
 <div class="rv">
 <h2>Be ready when filing opens. <span class="soft">Start with a confidential read.</span></h2>
-<p class="lede">Send the case name and what you know. The first read of the claim costs the estate nothing.</p>
+<p class="lede">Send the case name and what you know. We reply in writing. The first valuation costs the estate nothing.</p>
 <ul>
 <li><span class="tick"></span>Confidential from the first message</li>
-<li><span class="tick"></span>No cost to the estate for the valuation</li>
-<li><span class="tick"></span>Any sale goes to the court for approval</li>
+<li><span class="tick"></span>The first valuation costs the estate nothing</li>
+<li><span class="tick"></span>Reply in writing within one business day</li>
+<li><span class="tick"></span>Each sale follows the trust agreement, or a court order where required</li>
 </ul>
 <picture class="seal rv"><source srcset="img/seal.webp" type="image/webp"><img src="img/seal.jpg" alt="" width="720" height="720" loading="lazy"></picture>
 </div>
@@ -584,16 +653,16 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 <div class="grid">
 <label>Full name<input id="f_name" name="name" autocomplete="name" required></label>
 <label>Work email<input id="f_email" name="email" type="email" autocomplete="email" required></label>
-<label>You are<select id="f_role" name="role"><option>Chapter 7 trustee</option><option>Debtor's counsel</option><option>Secured lender</option><option>Importer</option><option>Other</option></select></label>
+<label>You are<select id="f_role" name="role"><option>Liquidating trustee</option><option>Plan administrator</option><option>Chapter 7 trustee</option><option>Debtor's counsel</option><option>Secured lender</option><option>Importer</option><option>Other</option></select></label>
 <label>Case name or company<input id="f_case" name="case" placeholder="In re Company, No. 25-10000"></label>
 <label>Estimated IEEPA duties paid<input id="f_duties" name="duties" inputmode="numeric" placeholder="$"></label>
-<label>Phone (optional)<input id="f_phone" name="phone" type="tel" autocomplete="tel"></label>
+<label>Case stage<select id="f_stage" name="stage"><option>Post-confirmation trust</option><option>Chapter 7</option><option>Chapter 11, before the plan</option><option>Not in bankruptcy</option><option>Not sure</option></select></label>
 </div>
 <label>Anything we should know<textarea id="f_msg" name="message" rows="3"></textarea></label>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-<div class="send"><button class="btn" type="submit" id="f_btn"><span class="lg">Request a confidential valuation</span><span class="sm">Request my valuation</span></button><span id="f_note" aria-live="polite">Goes straight to our relationships desk. Reply within one business day.</span></div>
+<div class="send"><button class="btn" type="submit" id="f_btn"><span class="lg">Request a confidential valuation</span><span class="sm">Request my valuation</span></button><span id="f_note" aria-live="polite">Goes straight to our relationships desk. Reply in writing within one business day.</span></div>
 </form>
-<p class="mail">Direct line by email: <a style="display:inline-block;padding:12px 0" href="mailto:mike@archestrategicllc.com">mike@archestrategicllc.com</a></p>
+<p class="mail">Prefer email? Write to <a style="display:inline-block;padding:12px 0" href="mailto:mike@archestrategicllc.com">mike@archestrategicllc.com</a></p>
 </div>
 </div>
 </div>
@@ -601,8 +670,8 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 
 <footer>
 <div class="wrap">
-<div><div class="name"><svg aria-hidden="true"><use href="#logo"/></svg>ARCHE Strategic LLC</div><div class="fl"><a href="#market">Market</a><a href="#method">Method</a><a href="#record">Precedent</a><a href="#value">Value a claim</a><a href="#contact">Contact</a><a href="mailto:mike@archestrategicllc.com">Email</a></div><p style="margin-top:14px">&copy; 2026 ARCHE Strategic LLC</p></div>
-<p>ARCHE Strategic LLC is not a law firm and not a licensed customs broker, and gives no legal advice. Refund filings are made by the importer of record or a licensed customs broker. Any sale of an estate asset requires court approval. Figures cited come from public court records and Customs statements.</p>
+<div><div class="name"><svg aria-hidden="true"><use href="#logo"/></svg>ARCHE Strategic LLC</div><div class="fl"><a href="#market">Market</a><a href="#method">Method</a><a href="#sample">Sample valuation</a><a href="#record">Precedent</a><a href="#value">Value a claim</a><a href="#contact">Contact</a><a href="mailto:mike@archestrategicllc.com">Email</a></div><p style="margin-top:14px">&copy; 2026 ARCHE Strategic LLC</p></div>
+<p>ARCHE Strategic LLC is not a law firm and not a licensed customs broker, and gives no legal advice. Refund filings are made by the importer of record or a licensed customs broker. Each sale follows the trust agreement or the plan, or a court order where the law requires one. Figures cited come from public court records and Customs statements. The sample valuation is illustrative, not a real case.</p>
 </div>
 </footer>
 
@@ -654,10 +723,10 @@ document.querySelectorAll('.rv').forEach(el=>seen.observe(el));
   const d=Object.fromEntries(new FormData(fm));if(d._honey)return;
   btn.disabled=true;btn.textContent='Sending…';note.textContent='';
   const body={access_key:KEY,subject:'Valuation request: '+(d.case||d.name),from_name:'ARCHE website',replyto:d.email,botcheck:'',
-   name:d.name,email:d.email,role:d.role,case_or_company:d.case||'-',estimated_ieepa_duties:d.duties||'-',phone:d.phone||'-',message:d.message||'-'};
+   name:d.name,email:d.email,role:d.role,case_or_company:d.case||'-',case_stage:d.stage||'-',estimated_ieepa_duties:d.duties||'-',message:d.message||'-'};
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
    const j=await r.json();if(!r.ok||!j.success)throw 0;
-   fm.reset();btn.textContent='Request received';note.textContent='Thank you. Mike Harrington will reply within one business day, in confidence.';
+   fm.reset();btn.textContent='Request received';note.textContent='Thank you. Mike Harrington will reply in writing within one business day, in confidence.';
   }catch(_){btn.disabled=false;btn.textContent='Request my valuation';note.innerHTML='Sending failed. Please write to <a href="mailto:mike@archestrategicllc.com">mike@archestrategicllc.com</a>.';}
  });}
 }
