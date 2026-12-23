@@ -423,6 +423,23 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
  .smp{font-size:8.5px;padding:3px 7px 3px 5px;gap:4px}
  .spg+.spg .smp{bottom:14.5%}
 }
+
+/* valuation dialog */
+.vd{width:min(560px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;padding:clamp(26px,4vw,40px);border:1px solid var(--line2);border-radius:28px;background:linear-gradient(160deg,#fff,#f3f4f6);color:var(--ink);box-shadow:0 60px 120px -40px rgba(26,28,32,.55)}
+.vd::backdrop{background:rgba(26,28,32,.45);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.vd[open]{animation:vdin .45s var(--ease)}
+@keyframes vdin{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+html:has(.vd[open]){overflow:hidden}
+.vd h3{margin:4px 0 0;font:600 clamp(26px,2.8vw,36px)/1.06 var(--head);letter-spacing:-.035em;text-wrap:balance}
+.vd .vx{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(26,28,32,.06);font:300 30px/1 var(--sans);color:var(--ink2);cursor:pointer}
+.vd form{padding:0;margin-top:22px;background:transparent;box-shadow:none;border-radius:0}
+.vd .grid{margin-bottom:0}
+.vd .wide{grid-column:1/-1}
+.vd .send{margin-top:18px}
+.vd .k1{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--mute)}
+.vd h3 .soft{color:var(--steel)}
+.vd .send .btn{width:100%}
+@media(max-width:560px){.vd .grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -668,6 +685,23 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 </div>
 </section>
 
+<dialog class="vd" id="vd" aria-labelledby="vdh">
+<button class="vx" id="vx" type="button" aria-label="Close">&times;</button>
+<span class="k1">Valuation request</span>
+<h3 id="vdh">Send the case. <span class="soft">We reply in writing.</span></h3>
+<form id="f2" novalidate>
+<div class="grid">
+<label>Full name<input id="f2_name" name="name" autocomplete="name" required></label>
+<label>Work email<input id="f2_email" name="email" type="email" autocomplete="email" required></label>
+<label class="wide">Case name or company<input id="f2_case" name="case" placeholder="In re Company, No. 25-10000"></label>
+<label>Case stage<select id="f2_stage" name="stage"><option>Post-confirmation trust</option><option>Chapter 7</option><option>Chapter 11, before the plan</option><option>Not in bankruptcy</option><option>Not sure</option></select></label>
+<label>Estimated IEEPA duties paid<input id="f2_duties" name="duties" inputmode="numeric" placeholder="$"></label>
+</div>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<div class="send"><button class="btn" type="submit" id="f2_btn">Request my valuation</button><span id="f2_note" aria-live="polite">Confidential. Reply in writing within one business day. The first valuation costs the estate nothing.</span></div>
+</form>
+</dialog>
+
 <footer>
 <div class="wrap">
 <div><div class="name"><svg aria-hidden="true"><use href="#logo"/></svg>ARCHE Strategic LLC</div><div class="fl"><a href="#market">Market</a><a href="#method">Method</a><a href="#sample">Sample valuation</a><a href="#record">Precedent</a><a href="#value">Value a claim</a><a href="#contact">Contact</a><a href="mailto:mike@archestrategicllc.com">Email</a></div><p style="margin-top:14px">&copy; 2026 ARCHE Strategic LLC</p></div>
@@ -714,21 +748,31 @@ document.querySelectorAll('.rv').forEach(el=>seen.observe(el));
   document.getElementById('dv').textContent=money(v);document.getElementById('c1').textContent=money(v);document.getElementById('c2').textContent=money(v*.7753);r.style.setProperty('--p',r.value+'%');};
  r.value=Math.round(100*(Math.log(1000000)-lo)/(hi-lo));r.addEventListener('input',calc);calc();}
 
-/* contact form: sent by Web3Forms to the ARCHE inbox */
-{const fm=document.getElementById('f'),KEY='a7bc8398-b7ab-446f-b723-8b00a15fee6b';
+/* contact forms (page and dialog): sent by Web3Forms to the ARCHE inbox */
+{const KEY='a7bc8398-b7ab-446f-b723-8b00a15fee6b',$=id=>document.getElementById(id);
+ const bind=(p,label)=>{const fm=$(p);if(!fm)return;
  fm.addEventListener('submit',async e=>{e.preventDefault();
-  const nm=document.getElementById('f_name'),em=document.getElementById('f_email'),btn=document.getElementById('f_btn'),note=document.getElementById('f_note');
+  const nm=$(p+'_name'),em=$(p+'_email'),btn=$(p+'_btn'),note=$(p+'_note');
   let ok=true;[nm,em].forEach(x=>{const bad=!x.value.trim()||(x.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value));x.classList.toggle('bad',bad);if(bad)ok=false;});
   if(!ok){note.textContent='Please add your name and a valid email.';return;}
   const d=Object.fromEntries(new FormData(fm));if(d._honey)return;
-  btn.disabled=true;btn.textContent='Sending…';note.textContent='';
+  btn.disabled=true;btn.textContent='Sending\u2026';note.textContent='';
   const body={access_key:KEY,subject:'Valuation request: '+(d.case||d.name),from_name:'ARCHE website',replyto:d.email,botcheck:'',
-   name:d.name,email:d.email,role:d.role,case_or_company:d.case||'-',case_stage:d.stage||'-',estimated_ieepa_duties:d.duties||'-',message:d.message||'-'};
+   name:d.name,email:d.email,role:d.role||'-',case_or_company:d.case||'-',case_stage:d.stage||'-',estimated_ieepa_duties:d.duties||'-',message:d.message||'-',source:label};
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
    const j=await r.json();if(!r.ok||!j.success)throw 0;
    fm.reset();btn.textContent='Request received';note.textContent='Thank you. Mike Harrington will reply in writing within one business day, in confidence.';
   }catch(_){btn.disabled=false;btn.textContent='Request my valuation';note.innerHTML='Sending failed. Please write to <a href="mailto:mike@archestrategicllc.com">mike@archestrategicllc.com</a>.';}
- });}
+ });};
+ bind('f','page form');bind('f2','popup');
+ /* every "Request a valuation" link opens the dialog; without dialog support it scrolls to the form itself */
+ const vd=$('vd');
+ document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+  if(vd.showModal){if(!vd.open)vd.showModal();setTimeout(()=>$('f2_name').focus({preventScroll:true}),60);}
+  else $('f').scrollIntoView({behavior:'smooth',block:'center'});}));
+ $('vx').addEventListener('click',()=>vd.close());
+ vd.addEventListener('click',e=>{if(e.target!==vd)return;const r=vd.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)vd.close();});
+}
 }
 </script>
 
