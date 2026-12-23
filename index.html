@@ -511,7 +511,7 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 </div>
 <label>Anything we should know<textarea id="f_msg" name="message" rows="3"></textarea></label>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-<div class="send"><button class="btn" type="submit" id="f_btn">Request a confidential valuation</button><span id="f_note">Sends a prefilled email to mike@archestrategicllc.com. Nothing is stored on this site.</span></div>
+<div class="send"><button class="btn" type="submit" id="f_btn">Request a confidential valuation</button><span id="f_note" aria-live="polite">Goes straight to our relationships desk. Reply within one business day.</span></div>
 </form>
 <p class="mail">Direct line by email: <a style="display:inline-block;padding:12px 0" href="mailto:mike@archestrategicllc.com">mike@archestrategicllc.com</a></p>
 </div>
@@ -565,16 +565,20 @@ document.querySelectorAll('.rv').forEach(el=>seen.observe(el));
   document.getElementById('dv').textContent=money(v);document.getElementById('c1').textContent=money(v);document.getElementById('c2').textContent=money(v*.7753);r.style.setProperty('--p',r.value+'%');};
  r.value=Math.round(100*(Math.log(1000000)-lo)/(hi-lo));r.addEventListener('input',calc);calc();}
 
-/* contact form: opens a prefilled email to mike@ */
-{const fm=document.getElementById('f');
- fm.addEventListener('submit',e=>{e.preventDefault();
+/* contact form: sent by Web3Forms to the ARCHE inbox */
+{const fm=document.getElementById('f'),KEY='a7bc8398-b7ab-446f-b723-8b00a15fee6b';
+ fm.addEventListener('submit',async e=>{e.preventDefault();
   const nm=document.getElementById('f_name'),em=document.getElementById('f_email'),btn=document.getElementById('f_btn'),note=document.getElementById('f_note');
   let ok=true;[nm,em].forEach(x=>{const bad=!x.value.trim()||(x.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value));x.classList.toggle('bad',bad);if(bad)ok=false;});
   if(!ok){note.textContent='Please add your name and a valid email.';return;}
   const d=Object.fromEntries(new FormData(fm));if(d._honey)return;
-  const lines=['Name: '+d.name,'Email: '+d.email,'Role: '+d.role,'Case or company: '+(d.case||'-'),'Estimated IEEPA duties paid: '+(d.duties||'-'),'Phone: '+(d.phone||'-'),'',d.message||''];
-  location.href='mailto:mike@archestrategicllc.com?subject='+encodeURIComponent('Valuation request: '+(d.case||d.name))+'&body='+encodeURIComponent(lines.join('\n'));
-  btn.textContent='Request ready';note.textContent='Your email app opened with the request filled in. Press send, or write to mike@archestrategicllc.com.';
+  btn.disabled=true;btn.textContent='Sending…';note.textContent='';
+  const body={access_key:KEY,subject:'Valuation request: '+(d.case||d.name),from_name:'ARCHE website',replyto:d.email,botcheck:'',
+   name:d.name,email:d.email,role:d.role,case_or_company:d.case||'-',estimated_ieepa_duties:d.duties||'-',phone:d.phone||'-',message:d.message||'-'};
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+   const j=await r.json();if(!r.ok||!j.success)throw 0;
+   fm.reset();btn.textContent='Request received';note.textContent='Thank you. Mike Harrington will reply within one business day, in confidence.';
+  }catch(_){btn.disabled=false;btn.textContent='Request a confidential valuation';note.innerHTML='Sending failed. Please write to <a href="mailto:mike@archestrategicllc.com">mike@archestrategicllc.com</a>.';}
  });}
 }
 </script>
