@@ -295,6 +295,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);background:#fff;
 .bad{border-color:#b3412e!important;background:#fff6f4!important}
 .send{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:20px}
 .send span{font-size:13px;color:var(--mute)}
+.send .btn span{font-size:inherit;color:inherit}
 .mail{margin-top:14px;font-size:13.5px;color:var(--mute)}
 
 footer{position:relative;z-index:2;padding:48px 0 calc(44px + env(safe-area-inset-bottom,0px))}
@@ -312,6 +313,69 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 .js .hi{animation:up 1.3s var(--ease) both}.hi.d1{animation-delay:.1s}.hi.d2{animation-delay:.22s}.hi.d3{animation-delay:.34s}.hi.d4{animation-delay:.46s}
 @keyframes up{from{opacity:0;transform:translateY(26px)}}
 @media(prefers-reduced-motion:reduce){.sheen,.glint{display:none}.seal img{animation:none}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .doc,.js .line>div{opacity:1!important;transform:none!important}.js .rail i,.js .line .prog,.js .pillar::before{transform:none!important}.step{opacity:1}}
+
+/* v5: mobile polish, option cards, why ARCHE */
+.sm{display:none}
+.mpic{display:none}
+.opts{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:16px;align-items:stretch}
+.opt{position:relative;border-radius:24px;padding:26px 24px 22px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px var(--line)}
+.opt h4{font:500 19px var(--head);letter-spacing:-.015em;margin:0}
+.opt .os{color:var(--mute);font-size:14px;margin-top:4px}
+.opt ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0}
+.opt li{display:grid;gap:2px;padding:12px 0 12px 30px;position:relative;border-top:1px solid var(--line)}
+.opt li .k{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.opt li .v{font-size:15px;color:var(--ink2)}
+.opt li::before{content:"";position:absolute;left:0;top:15px;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--silver)}
+.opt ul.mid li::after{content:"";position:absolute;left:5px;top:23.5px;width:8px;height:1.5px;background:var(--steel)}
+.opt.us{background:linear-gradient(160deg,#25282e 0%,#1a1c20 60%,#121317 100%);box-shadow:0 40px 70px -40px rgba(26,28,32,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+.opt.us h4,.opt.us li .v{color:#fff}.opt.us .os,.opt.us li .k{color:#a9adb6}
+.opt.us li{border-top-color:rgba(255,255,255,.1)}
+.opt.us li::before{background:var(--gold);box-shadow:none}
+.opt.us li::after{content:"";position:absolute;left:5.5px;top:19.5px;width:7px;height:4px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg)}
+.badge{position:absolute;top:22px;right:20px;font-size:11.5px;font-weight:500;padding:4px 10px;border-radius:99px;background:var(--chromeX);color:var(--ink)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vs .col{border-radius:26px;padding:28px 28px 18px}
+.vs .us{background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 40px 80px -50px rgba(26,28,32,.4)}
+.vs .them{background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1px var(--line)}
+.vs .ch{display:flex;align-items:center;gap:10px;font:500 18px var(--head);margin-bottom:10px}
+.vs .ch svg{width:24px;height:24px}
+.vs .them .ch{color:var(--mute)}
+.vs ul{list-style:none;margin:0;padding:0}
+.vs li{position:relative;display:grid;gap:2px;padding:14px 0 14px 34px;border-top:1px solid var(--line)}
+.vs li b{font-weight:500;font-size:15.5px;color:var(--ink)}
+.vs li span{font-size:14px;color:var(--mute)}
+.vs li::before{content:"";position:absolute;left:0;top:16px;width:20px;height:20px;border-radius:50%}
+.vs .us li::before{background:var(--gold)}
+.vs .us li::after{content:"";position:absolute;left:6px;top:21px;width:8px;height:4.5px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg)}
+.vs .them li::before{box-shadow:inset 0 0 0 1.5px var(--silver)}
+.vs .them li::after{content:"";position:absolute;left:6px;top:25.3px;width:8px;height:1.5px;background:var(--steel)}
+.vs .them li b{color:var(--ink2)}
+.why-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
+.why-cta span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){
+ .opts,.vs{grid-template-columns:minmax(0,1fr)}
+ .vis{display:none}
+ .method{display:block}
+ .step,.step:last-child{opacity:1;min-height:0;padding:0 0 34px}
+ .mpic{display:block;position:relative;margin:0 0 18px;border-radius:24px;overflow:hidden;background:#eceef1;aspect-ratio:4/3}
+ .mpic img{width:100%;height:100%;object-fit:cover}
+ .mpic figcaption{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 28px);padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:12.5px;color:var(--ink2);box-shadow:0 6px 18px -10px rgba(26,28,32,.35)}
+ .mpic figcaption i{width:1px;height:12px;background:var(--silver)}
+}
+@media(max-width:600px){
+ .brand{font-size:24px;gap:12px}.brand svg{width:40px;height:40px}
+ nav .bar{height:64px;padding-left:14px}
+ .links .btn{min-height:44px;padding:0 18px;font-size:14px}
+ .lg{display:none}.sm{display:inline}
+ .links .lg{display:none}.links .sm{display:inline}
+ .cta{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .cta .btn{width:100%}
+ .assure{flex-wrap:nowrap;justify-content:space-between;gap:8px;font-size:13px;margin-top:22px}
+ .assure li{white-space:nowrap;gap:6px}
+ .opt{padding:22px 20px 16px}.vs .col{padding:22px 20px 12px}
+ .why-cta .btn{width:100%}
+ .send .btn{width:100%}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -336,8 +400,8 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 <span class="pill hi"><b>Dec 18, 2026</b>Court sets the refund calendar</span>
 <h1 class="hi d1">Tariff refunds, <span class="soft">turned into cash.</span></h1>
 <p class="sub hi d2">IEEPA tariffs were ruled unlawful and Customs is refunding them with interest. In a bankruptcy, that refund belongs to the estate. We find it in the file, price it and close a court-approved sale.</p>
-<div class="cta hi d3"><a class="btn" href="#contact">Request a confidential valuation <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></a><a class="btn ghost" href="#method">How it works</a></div>
-<ul class="assure hi d4"><li><span class="tick"></span>Court-approved sales</li><li><span class="tick"></span>No cost to the estate</li><li><span class="tick"></span>Confidential</li></ul>
+<div class="cta hi d3"><a class="btn" href="#contact"><span class="lg">Request a confidential valuation</span><span class="sm">Request a valuation</span> <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></a><a class="btn ghost" href="#method">How it works</a></div>
+<ul class="assure hi d4"><li><span class="tick"></span>Court-approved<span class="lg">&nbsp;sales</span></li><li><span class="tick"></span>No cost<span class="lg">&nbsp;to the estate</span></li><li><span class="tick"></span>Confidential</li></ul>
 </div>
 <div class="stagewrap" id="stage" aria-hidden="true"><div class="par" id="par"><picture><source media="(max-width:980px)" srcset="img/arch_m.webp" type="image/webp"><source srcset="img/arch.webp" type="image/webp"><img src="img/arch.jpg" alt="" width="1600" height="1600" fetchpriority="high"></picture><i class="sheen"></i><i class="glint"></i></div></div>
 </div>
@@ -395,9 +459,9 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 </div>
 </div>
 <div class="steps">
-<div class="step on" data-i="0"><span class="n">Step 1</span><h3>Locate</h3><p>We read the schedules, entry data and duty payments to confirm the claim exists and measure it.</p><span class="tag"><span class="tick"></span>From the court docket</span></div>
-<div class="step" data-i="1"><span class="n">Step 2</span><h3>Price</h3><p>A written estimate of recoverable duties and interest, and what a buyer pays for a claim like it.</p><span class="tag"><span class="tick"></span>At no cost to the estate</span></div>
-<div class="step" data-i="2"><span class="n">Step 3</span><h3>Sell</h3><p>A cash offer from a claim buyer, or a recovery through a licensed customs broker. The court approves. The estate is paid.</p><span class="tag"><span class="tick"></span>Court-approved</span></div>
+<div class="step on" data-i="0"><figure class="mpic" aria-hidden="true"><picture><source srcset="img/step1.webp" type="image/webp"><img src="img/step1.jpg" alt="" width="1000" height="1000" loading="lazy"></picture><figcaption>Entries found in the docket</figcaption></figure><span class="n">Step 1</span><h3>Locate</h3><p>We read the schedules, entry data and duty payments to confirm the claim exists and measure it.</p><span class="tag"><span class="tick"></span>From the court docket</span></div>
+<div class="step" data-i="1"><figure class="mpic" aria-hidden="true"><picture><source srcset="img/step2.webp" type="image/webp"><img src="img/step2.jpg" alt="" width="1000" height="1000" loading="lazy"></picture><figcaption>Claim 100% <i></i> Cash price 77.53%</figcaption></figure><span class="n">Step 2</span><h3>Price</h3><p>A written estimate of recoverable duties and interest, and what a buyer pays for a claim like it.</p><span class="tag"><span class="tick"></span>At no cost to the estate</span></div>
+<div class="step" data-i="2"><figure class="mpic" aria-hidden="true"><picture><source srcset="img/step3.webp" type="image/webp"><img src="img/step3.jpg" alt="" width="1000" height="1000" loading="lazy"></picture><figcaption><span class="tick"></span>Court order, sale closed</figcaption></figure><span class="n">Step 3</span><h3>Sell</h3><p>A cash offer from a claim buyer, or a recovery through a licensed customs broker. The court approves. The estate is paid.</p><span class="tag"><span class="tick"></span>Court-approved</span></div>
 </div>
 </div>
 </div>
@@ -442,18 +506,34 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 
 <div class="cmp rv">
 <h3 class="cmph">Three ways to collect a refund claim</h3>
-<table class="stack">
-<caption class="sr">Sale through ARCHE compared with contingency recovery and waiting for Customs</caption>
-<thead><tr><th></th><th class="us">Sale through ARCHE</th><th>Contingency recovery</th><th>Wait for Customs</th></tr></thead>
-<tbody>
-<tr><th>Cash to the estate</th><td class="us" data-l="ARCHE sale">At closing of the sale</td><td data-l="Recovery">After Customs pays</td><td data-l="Wait">After Customs pays</td></tr>
-<tr><th>Price</th><td class="us" data-l="ARCHE sale">Fixed at closing</td><td data-l="Recovery">What is recovered, less the fee</td><td data-l="Wait">The refund, if and when paid</td></tr>
-<tr><th>Cost to the estate</th><td class="us" data-l="ARCHE sale">Nothing upfront</td><td data-l="Recovery">A percentage of the recovery</td><td data-l="Wait">Staff time and follow-up</td></tr>
-<tr><th>Timing risk</th><td class="us" data-l="ARCHE sale">Moves to the buyer</td><td data-l="Recovery">Stays with the estate</td><td data-l="Wait">Stays with the estate</td></tr>
-<tr><th>Court</th><td class="us" data-l="ARCHE sale">Sale order</td><td data-l="Recovery">Retention order</td><td data-l="Wait">Case stays open longer</td></tr>
-</tbody>
-</table>
+<div class="opts"><article class="opt us"><span class="badge">Fastest cash</span><h4>Sale through ARCHE</h4><p class="os">Cash now, price fixed by the court</p><ul class="yes"><li><span class="k">Cash to the estate</span><span class="v">At closing of the sale</span></li><li><span class="k">Price</span><span class="v">Fixed in the sale order</span></li><li><span class="k">Cost to the estate</span><span class="v">Nothing upfront</span></li><li><span class="k">Timing risk</span><span class="v">Moves to the buyer</span></li><li><span class="k">Court</span><span class="v">One sale order</span></li></ul></article><article class="opt "><h4>Contingency recovery</h4><p class="os">A firm files and takes a share</p><ul class="mid"><li><span class="k">Cash to the estate</span><span class="v">After Customs pays</span></li><li><span class="k">Price</span><span class="v">What is recovered, less the fee</span></li><li><span class="k">Cost to the estate</span><span class="v">A share of the recovery</span></li><li><span class="k">Timing risk</span><span class="v">Stays with the estate</span></li><li><span class="k">Court</span><span class="v">A retention order</span></li></ul></article><article class="opt "><h4>Wait for Customs</h4><p class="os">The estate follows the refund itself</p><ul class="mid"><li><span class="k">Cash to the estate</span><span class="v">After Customs pays</span></li><li><span class="k">Price</span><span class="v">The refund, if and when paid</span></li><li><span class="k">Cost to the estate</span><span class="v">Staff time and follow-up</span></li><li><span class="k">Timing risk</span><span class="v">Stays with the estate</span></li><li><span class="k">Court</span><span class="v">Case stays open longer</span></li></ul></article></div>
 </div>
+</div>
+</section>
+
+<section id="why">
+<div class="wrap">
+<div class="head rv">
+<h2>Why trustees call ARCHE <span class="soft">instead of going alone.</span></h2>
+<p class="lede">The same refund claim. A different path to the money.</p>
+</div>
+<div class="vs rv">
+<div class="col us"><div class="ch"><svg aria-hidden="true"><use href="#logo"/></svg>With ARCHE</div><ul>
+<li><b>We find the claim</b><span>Read from the schedules and the entry data, then measured.</span></li>
+<li><b>Several buyers bid</b><span>The claim goes to more than one buyer, so the price is tested.</span></li>
+<li><b>Cash at closing</b><span>The price is fixed in the sale order. Timing risk moves to the buyer.</span></li>
+<li><b>Nothing upfront</b><span>The buyer pays. The estate receives the court-approved price.</span></li>
+<li><b>One counterpart</b><span>From the first estimate to the court order, working with your counsel.</span></li>
+</ul></div>
+<div class="col them"><div class="ch">Going alone</div><ul>
+<li><b>The claim can be missed</b><span>A refund line is easy to overlook in a long schedule.</span></li>
+<li><b>One offer, or none</b><span>No process to compare buyers.</span></li>
+<li><b>Wait for Customs</b><span>Payment dates set by Customs, not by the estate.</span></li>
+<li><b>Fees or staff time</b><span>A share of the recovery, or hours of follow-up.</span></li>
+<li><b>Many parties to manage</b><span>Brokers, buyers and filings coordinated by the estate.</span></li>
+</ul></div>
+</div>
+<div class="why-cta rv"><a class="btn" href="#contact">See what your claim is worth <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></a><span>Reply within one business day. Confidential.</span></div>
 </div>
 </section>
 
@@ -511,7 +591,7 @@ footer p{font-size:13px;color:var(--mute);max-width:780px}
 </div>
 <label>Anything we should know<textarea id="f_msg" name="message" rows="3"></textarea></label>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-<div class="send"><button class="btn" type="submit" id="f_btn">Request a confidential valuation</button><span id="f_note" aria-live="polite">Goes straight to our relationships desk. Reply within one business day.</span></div>
+<div class="send"><button class="btn" type="submit" id="f_btn"><span class="lg">Request a confidential valuation</span><span class="sm">Request my valuation</span></button><span id="f_note" aria-live="polite">Goes straight to our relationships desk. Reply within one business day.</span></div>
 </form>
 <p class="mail">Direct line by email: <a style="display:inline-block;padding:12px 0" href="mailto:mike@archestrategicllc.com">mike@archestrategicllc.com</a></p>
 </div>
@@ -578,7 +658,7 @@ document.querySelectorAll('.rv').forEach(el=>seen.observe(el));
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
    const j=await r.json();if(!r.ok||!j.success)throw 0;
    fm.reset();btn.textContent='Request received';note.textContent='Thank you. Mike Harrington will reply within one business day, in confidence.';
-  }catch(_){btn.disabled=false;btn.textContent='Request a confidential valuation';note.innerHTML='Sending failed. Please write to <a href="mailto:mike@archestrategicllc.com">mike@archestrategicllc.com</a>.';}
+  }catch(_){btn.disabled=false;btn.textContent='Request my valuation';note.innerHTML='Sending failed. Please write to <a href="mailto:mike@archestrategicllc.com">mike@archestrategicllc.com</a>.';}
  });}
 }
 </script>
