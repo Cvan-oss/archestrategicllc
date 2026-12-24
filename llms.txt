@@ -9,6 +9,9 @@ Part of Nairion (https://nairion.com), a private holding.
 - [Duty drawback and customs claims](https://archestrategicllc.com/duty-drawback/): drawback under 19 U.S.C. 1313 on exported goods, and other customs claims held by estates.
 - [Cross-border refunds](https://archestrategicllc.com/cross-border/): US tariff refunds held by foreign estates, and Canadian surtax remissions in restructurings.
 
+## Guides
+- [How to find a tariff refund in a bankruptcy file](https://archestrategicllc.com/tariff-refund-in-a-bankruptcy/): where an IEEPA refund shows in the schedules, how to size it from the customs bond, what can cancel it, and what happens in a closed case. Sources cited.
+
 ## The firm
 - [The firm](https://archestrategicllc.com/firm/): who ARCHE Strategic is and how it works.
 
