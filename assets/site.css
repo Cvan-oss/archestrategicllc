@@ -642,3 +642,20 @@ footer .fc a{min-height:44px}
 .sched .ln em{ border-radius:12px;padding:4px 10px}
 .corp{grid-template-columns:repeat(2,minmax(0,1fr))}.corp>div:nth-child(odd){border-left:0}.corp>div:nth-child(n+3){border-top:1px solid var(--line)}
 @media(max-width:760px){.corp{grid-template-columns:minmax(0,1fr)}.corp>div:nth-child(n+2){border-top:1px solid var(--line)}}
+/* small or zoomed phones (24/12): nothing in the bar may shrink or overflow */
+.brand,.brand svg,.menu,.links .btn,.pill b{flex:none}
+.xs{display:none}
+@media(max-width:600px){nav .wrap{padding-left:12px;padding-right:12px}}
+@media(max-width:374px){
+ .links .sm{display:none}.links .xs{display:inline}
+ .brand{font-size:19px;gap:8px}.brand svg{width:30px;height:30px}
+ .links .btn{padding:0 14px}
+ .assure{flex-wrap:wrap;justify-content:flex-start;gap:8px 16px}
+}
+@media(max-width:299px){
+ nav .wrap{padding-left:8px;padding-right:8px}nav .bar{gap:8px;padding-left:10px}
+ .brand{font-size:17px;gap:6px}.brand svg{width:26px;height:26px}.links{gap:6px}.links .btn{padding:0 11px;font-size:13px}
+ .send .btn,.cta .btn{padding:0 12px;font-size:14px}.note{overflow-wrap:anywhere}
+}
+@media(max-width:374px){input::placeholder,textarea::placeholder{font-size:14px;letter-spacing:-.01em}}
+input:placeholder-shown{text-overflow:ellipsis}
