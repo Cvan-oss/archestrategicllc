@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://archestrategicllc.com/sitemap.xml
